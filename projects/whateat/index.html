@@ -1,0 +1,160 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+	<title>WhatEat | Bo An Chen 陳柏安</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="A restaurant recommendation app that turns everyday sentences into search conditions and explains each suggestion." />
+	<meta name="author" content="Bo An Chen" />
+
+	<!-- Open Graph / Social Media -->
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="WhatEat | Bo An Chen 陳柏安" />
+	<meta property="og:description" content="A restaurant recommendation app that turns everyday sentences into search conditions and explains each suggestion." />
+	<meta property="og:image" content="https://chenba.me/images/og-whateat.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:url" content="https://chenba.me/projects/whateat/" />
+
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="WhatEat | Bo An Chen 陳柏安" />
+	<meta name="twitter:description" content="A restaurant recommendation app that turns everyday sentences into search conditions and explains each suggestion." />
+	<meta name="twitter:image" content="https://chenba.me/images/og-whateat.jpg" />
+
+	<link rel="canonical" href="https://chenba.me/projects/whateat/" />
+	<link rel="icon" type="image/png" href="/images/favicon.png" />
+	<link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+
+<body class="is-project">
+
+	<!-- Language Toggle Button -->
+	<button id="lang-toggle" onclick="event.stopPropagation(); toggleLanguage()">中文</button>
+
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<nav class="site-nav">
+			<a href="/" data-i18n="project.home">Home</a>
+			<a href="/#work" data-i18n="nav.work">Work</a>
+		</nav>
+
+		<!-- Main -->
+		<div id="main">
+			<article id="whateat" class="active">
+				<h1 class="major" data-i18n="whateat.title">WhatEat APP</h1>
+
+				<span class="image main"><img src="/images/whateat-preview.png" alt="WhatEat APP" /></span>
+
+				<h2 data-i18n="whateat.subtitle">AI-Powered Restaurant Recommendation</h2>
+
+				<h3 data-i18n="whateat.problem.title">The Problem</h3>
+				<p data-i18n="whateat.problem.desc">Deciding what to eat is tiring, and keyword search does not help much. People think in terms like "somewhere quiet where I can sit for a while", while most apps expect a cuisine or a star rating.</p>
+
+				<h3 data-i18n="whateat.role.title">My Role</h3>
+				<p data-i18n="whateat.role.desc">One of two members of a university capstone team, working on the Flutter app that users interact with.</p>
+
+				<h3 data-i18n="whateat.approach.title">Approach</h3>
+				<ul>
+					<li data-i18n="whateat.approach.1"><strong>Understand the request:</strong> A language model turns an everyday sentence into structured search conditions.</li>
+					<li data-i18n="whateat.approach.2"><strong>Find real restaurants:</strong> Search our own SQL Server database first, and call the Google Places API only when there are too few candidates. New results are saved back to the database.</li>
+					<li data-i18n="whateat.approach.3"><strong>Rank for the person:</strong> Order candidates by user preferences, ratings and distance.</li>
+					<li data-i18n="whateat.approach.4"><strong>Explain the choice:</strong> Show a short reason with each recommendation, so users can judge it for themselves.</li>
+				</ul>
+				<span class="image main"><img loading="lazy" src="/images/whateat-poster.jpg"
+						alt="WhatEat System Architecture Poster" /></span>
+
+				<h3 data-i18n="whateat.challenges.title">Challenges</h3>
+				<ul>
+					<li data-i18n="whateat.challenges.1"><strong>Keeping the AI from inventing restaurants:</strong> A language model can name places that do not exist. We limited it to understanding requests and writing reasons, while the restaurants themselves come only from the database and Google Places.</li>
+					<li data-i18n="whateat.challenges.2"><strong>Balancing natural conversation with reliable results:</strong> Free-form input is easy to use but hard to query. Converting it into fixed conditions first keeps the conversation natural and the search predictable.</li>
+				</ul>
+
+				<h3 data-i18n="whateat.results.title">Results</h3>
+				<ul>
+					<li data-i18n="whateat.results.1">Won third place in the capstone project competition.</li>
+					<li data-i18n="whateat.results.2">Completed a working app that covers conversational search, map selection, recommendations with reasons, ratings and personal preferences, as shown in the screenshots below.</li>
+					<li data-i18n="whateat.results.3">Presented as a capstone project of the Department of Information Management at NTUST, with the project poster shown above.</li>
+				</ul>
+
+				<h3 data-i18n="whateat.screenshots">Screenshots</h3>
+				<div class="gallery-grid">
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/whateat-ui-search-active.png" alt="Conversational Search" />
+						<p data-i18n="whateat.gallery.search">Conversational Search</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/whateat-ui-map-search.png" alt="Visual Map Selection" />
+						<p data-i18n="whateat.gallery.map">Visual Map Selection</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/whateat-ui-recommendation.png" alt="AI Recommendations" />
+						<p data-i18n="whateat.gallery.recommendation">AI Recommendations</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/whateat-ui-restaurant-detail.png" alt="Reasoning & Details" />
+						<p data-i18n="whateat.gallery.detail">Reasoning & Details</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/whateat-ui-rating.png" alt="Rating & Feedback" />
+						<p data-i18n="whateat.gallery.rating">Rating & Feedback</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/whateat-ui-preferences.png" alt="Personal Preferences" />
+						<p data-i18n="whateat.gallery.preferences">Personal Preferences</p>
+					</div>
+				</div>
+
+
+				<h3 data-i18n="whateat.tech.title">Tech Stack</h3>
+				<p data-i18n="whateat.tech.desc">Flutter, Python (Flask), SQL Server, Gemini / OpenAI, Google Places API</p>
+
+				<h3 data-i18n="whateat.team.title">Team</h3>
+				<p>
+					<strong>BO-AN CHEN (陳柏安)</strong><br />
+					<strong>Yi-Hao Dong (董亦浩)</strong> - <a href="https://github.com/kivxxx" target="_blank" rel="noopener">@kivxxx</a>
+				</p>
+
+				<ul class="actions">
+					<li><a href="/#work" class="button" data-i18n="whateat.back">← Back to Work</a></li>
+				</ul>
+
+				<h3 data-i18n="project.others">Other Projects</h3>
+				<ul class="actions">
+					<li><a href="/projects/tx-observer/" class="button">TX-Observer</a></li>
+					<li><a href="/projects/km-css/" class="button">KM_CSS</a></li>
+				</ul>
+			</article>
+		</div>
+
+		<!-- Footer -->
+		<footer id="footer">
+			<p class="copyright" data-i18n="footer.copy">&copy; 2026 BO AN CHEN. Design: <a
+					href="https://html5up.net">HTML5 UP</a>.</p>
+		</footer>
+
+	</div>
+
+	<!-- Lightbox Modal -->
+	<div class="lightbox-overlay" id="lightbox">
+		<button class="lightbox-close">&times;</button>
+		<img id="lightbox-img" src="" alt="Full size" />
+	</div>
+
+	<!-- BG -->
+	<div id="bg"></div>
+
+	<!-- Back to Top Button -->
+	<button id="back-to-top" title="Back to top">↑</button>
+
+	<!-- Scripts -->
+	<script src="/assets/js/jquery.min.js"></script>
+	<script src="/assets/js/lang.js"></script>
+	<script src="/assets/js/lightbox.js"></script>
+	<script src="/assets/js/back-to-top.js"></script>
+
+</body>
+
+</html>

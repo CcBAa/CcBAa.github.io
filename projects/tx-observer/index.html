@@ -1,0 +1,142 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+	<title>TX-Observer | Bo An Chen 陳柏安</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="A bot that draws Taiwan futures and spot index K-line charts on schedule and sends them to Discord and Telegram." />
+	<meta name="author" content="Bo An Chen" />
+
+	<!-- Open Graph / Social Media -->
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="TX-Observer | Bo An Chen 陳柏安" />
+	<meta property="og:description" content="A bot that draws Taiwan futures and spot index K-line charts on schedule and sends them to Discord and Telegram." />
+	<meta property="og:image" content="https://chenba.me/images/og-tx-observer.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:url" content="https://chenba.me/projects/tx-observer/" />
+
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="TX-Observer | Bo An Chen 陳柏安" />
+	<meta name="twitter:description" content="A bot that draws Taiwan futures and spot index K-line charts on schedule and sends them to Discord and Telegram." />
+	<meta name="twitter:image" content="https://chenba.me/images/og-tx-observer.jpg" />
+
+	<link rel="canonical" href="https://chenba.me/projects/tx-observer/" />
+	<link rel="icon" type="image/png" href="/images/favicon.png" />
+	<link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+
+<body class="is-project">
+
+	<!-- Language Toggle Button -->
+	<button id="lang-toggle" onclick="event.stopPropagation(); toggleLanguage()">中文</button>
+
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<nav class="site-nav">
+			<a href="/" data-i18n="project.home">Home</a>
+			<a href="/#work" data-i18n="nav.work">Work</a>
+		</nav>
+
+		<!-- Main -->
+		<div id="main">
+			<article id="txobserver" class="active">
+				<h1 class="major" data-i18n="txobserver.title">TX-Observer</h1>
+
+				<span class="image main"><img src="/images/txobserver-discord.png" alt="TX-Observer Discord" /></span>
+
+				<h2 data-i18n="txobserver.subtitle">Automated Taiwan Futures & Spot K-line Chart Push Notification System</h2>
+
+				<h3 data-i18n="txobserver.problem.title">The Problem</h3>
+				<p data-i18n="txobserver.problem.desc">Watching Taiwan index futures means covering a day session and a night session that runs until 5 a.m., while also following two spot indices. TX-Observer takes over the chart-checking: it draws the K-line charts on schedule and sends them to Discord and Telegram.</p>
+
+				<h3 data-i18n="txobserver.role.title">My Role</h3>
+				<p data-i18n="txobserver.role.desc">Solo developer. I built the whole pipeline: data fetching, K-bar resampling, chart rendering, dual-platform push, and deployment on a Linux server.</p>
+
+				<h3 data-i18n="txobserver.approach.title">Approach</h3>
+				<ul>
+					<li data-i18n="txobserver.approach.1"><strong>Data:</strong> Pull 1-minute bars from the Shioaji API, then resample them locally into 5-minute, 60-minute and daily bars.</li>
+					<li data-i18n="txobserver.approach.2"><strong>Charts:</strong> Put two timeframes in one image (60-minute and 5-minute for futures, daily and 60-minute for spot), with five moving averages and high/low labels.</li>
+					<li data-i18n="txobserver.approach.3"><strong>Schedule:</strong> Check the exchange calendar first and the trading session second, so nothing is sent on market holidays. Futures messages carry a notice on monthly settlement day.</li>
+					<li data-i18n="txobserver.approach.4"><strong>Push:</strong> Upload images straight to Discord and Telegram, with no external image host.</li>
+				</ul>
+
+				<h3 data-i18n="txobserver.challenges.title">Challenges</h3>
+				<ul>
+					<li data-i18n="txobserver.challenges.1"><strong>Running out of memory on a small server:</strong> The service is capped at 1.5 GB, yet one futures chart starts from about 61,000 one-minute bars. I changed the order of work so the raw data is released before rendering begins.</li>
+					<li data-i18n="txobserver.challenges.2"><strong>Bars crossing sessions:</strong> Plain resampling can merge the end of the day session with the start of the night session. The program splits the data wherever the gap exceeds 70 minutes, then resamples each block separately.</li>
+					<li data-i18n="txobserver.challenges.3"><strong>Stale data that looks normal:</strong> When futures bars lag by more than 10 minutes during a session, the program compares them with a live snapshot to tell a slow data server from an expired login, and logs in again when needed.</li>
+				</ul>
+
+				<h3 data-i18n="txobserver.results.title">Results</h3>
+				<ul>
+					<li data-i18n="txobserver.results.1">Schedules up to 33 charts per full trading day across three instruments: 21 for index futures and 12 for the two spot indices.</li>
+					<li data-i18n="txobserver.results.2">Delivers to both platforms: the screenshots below show the same 5 a.m. closing summary arriving on Discord and Telegram on April 11, 2026.</li>
+					<li data-i18n="txobserver.results.3">The source code is public on GitHub.</li>
+				</ul>
+
+				<h3 data-i18n="txobserver.tech.title">Tech Stack</h3>
+				<p data-i18n="txobserver.tech.desc">Python, Shioaji API, pandas, matplotlib / mplfinance, APScheduler, Discord Webhook, Telegram Bot API, Linux systemd</p>
+
+				<h3 data-i18n="txobserver.screenshots">Screenshots</h3>
+				<div class="gallery-grid">
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/txobserver-chart.png" alt="K-line Combined Chart" />
+						<p data-i18n="txobserver.gallery.chart">60K + 5K Combined Chart</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/txobserver-discord.png" alt="Discord Push" />
+						<p data-i18n="txobserver.gallery.discord">Discord Push Notification</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/txobserver-telegram.png" alt="Telegram Push" />
+						<p data-i18n="txobserver.gallery.telegram">Telegram Push Notification</p>
+					</div>
+				</div>
+
+				<h3 data-i18n="txobserver.links.title">Links</h3>
+				<ul class="actions">
+					<li><a href="https://github.com/CcBAa/TX-Observer" class="button icon brands fa-github" target="_blank" rel="noopener">GitHub Repository</a></li>
+					<li><a href="/#work" class="button" data-i18n="txobserver.back">← Back to Work</a></li>
+				</ul>
+
+				<h3 data-i18n="project.others">Other Projects</h3>
+				<ul class="actions">
+					<li><a href="/projects/whateat/" class="button">WhatEat</a></li>
+					<li><a href="/projects/km-css/" class="button">KM_CSS</a></li>
+				</ul>
+			</article>
+		</div>
+
+		<!-- Footer -->
+		<footer id="footer">
+			<p class="copyright" data-i18n="footer.copy">&copy; 2026 BO AN CHEN. Design: <a
+					href="https://html5up.net">HTML5 UP</a>.</p>
+		</footer>
+
+	</div>
+
+	<!-- Lightbox Modal -->
+	<div class="lightbox-overlay" id="lightbox">
+		<button class="lightbox-close">&times;</button>
+		<img id="lightbox-img" src="" alt="Full size" />
+	</div>
+
+	<!-- BG -->
+	<div id="bg"></div>
+
+	<!-- Back to Top Button -->
+	<button id="back-to-top" title="Back to top">↑</button>
+
+	<!-- Scripts -->
+	<script src="/assets/js/jquery.min.js"></script>
+	<script src="/assets/js/lang.js"></script>
+	<script src="/assets/js/lightbox.js"></script>
+	<script src="/assets/js/back-to-top.js"></script>
+
+</body>
+
+</html>
