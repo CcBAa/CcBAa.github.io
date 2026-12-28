@@ -118,6 +118,16 @@
 			}
 		}
 
+		/* While a panel is open on narrow screens, move the toggle to the top-left
+		   so it doesn't cover the panel's close button, and let it scroll away. */
+		@media screen and (max-width: 980px) {
+			body.is-article-visible #lang-toggle {
+				position: absolute;
+				right: auto;
+				left: 15px;
+			}
+		}
+
 		/* Project Grid Styles */
 		.project-grid {
 			display: grid;
@@ -575,7 +585,7 @@
 <body class="is-preload">
 
 	<!-- Language Toggle Button -->
-	<button id="lang-toggle" onclick="toggleLanguage()">中文</button>
+	<button id="lang-toggle" onclick="event.stopPropagation(); toggleLanguage()">中文</button>
 
 	<!-- Wrapper -->
 	<div id="wrapper">
@@ -932,7 +942,7 @@
 						<p class="timeline-desc" data-i18n="exp.1.desc">Developed an enterprise-grade customer
 							satisfaction survey & service management system. Built the full stack with Flask, Vue.js 3,
 							and SQLite.</p>
-						<span class="timeline-tag">Full Stack Developer</span>
+						<span class="timeline-tag" data-i18n="exp.1.tag">Full Stack Developer</span>
 					</div>
 					<div class="timeline-item fade-in">
 						<div class="timeline-dot"></div>
@@ -1007,7 +1017,8 @@
 					<li data-i18n="about.traits.4">Strong team player with experience in collaborative projects</li>
 				</ul>
 
-				<ul class="actions">
+				<!-- Hidden until a resume PDF is available: then link to it and remove the inline style -->
+				<ul class="actions" style="display: none;">
 					<li><a href="javascript:void(0)" class="button icon solid fa-download" data-i18n="about.resume"
 							onclick="showResumeToast()">Download Resume</a></li>
 				</ul>
@@ -1139,28 +1150,22 @@
 	<script>
 		(function () {
 			var btn = document.getElementById('back-to-top');
-			var mainEl = document.getElementById('main');
 
 			function checkScroll() {
-				// The Dimension template scrolls via #main when an article is active
-				var scrollY = mainEl ? mainEl.scrollTop : window.pageYOffset;
-				if (scrollY > 300) {
+				// Articles scroll with the page itself, not inside #main
+				if (window.pageYOffset > 300) {
 					btn.classList.add('visible');
 				} else {
 					btn.classList.remove('visible');
 				}
 			}
 
-			// Listen on both #main (article scroll) and window (fallback)
-			if (mainEl) mainEl.addEventListener('scroll', checkScroll, { passive: true });
 			window.addEventListener('scroll', checkScroll, { passive: true });
 
-			btn.addEventListener('click', function () {
-				if (mainEl && mainEl.scrollTop > 0) {
-					mainEl.scrollTo({ top: 0, behavior: 'smooth' });
-				} else {
-					window.scrollTo({ top: 0, behavior: 'smooth' });
-				}
+			btn.addEventListener('click', function (e) {
+				// A click that reaches <body> would close the open article
+				e.stopPropagation();
+				window.scrollTo({ top: 0, behavior: 'smooth' });
 			});
 		})();
 	</script>
