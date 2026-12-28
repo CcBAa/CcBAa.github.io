@@ -32,7 +32,7 @@
 		'whateat.problem.title': '問題',
 		'whateat.problem.desc': '「要吃什麼」很難決定，關鍵字搜尋也幫不上太多忙。人心裡想的是「安靜、可以久坐的地方」，多數 App 卻要你先選料理類型或星等。',
 		'whateat.role.title': '我的角色',
-		'whateat.role.desc': '大學畢業專題，兩人團隊的成員之一，負責使用者操作的 Flutter App。',
+		'whateat.role.desc': '大學畢業專題，兩人團隊的組長兼全端開發，工作涵蓋 Flutter App 與 Flask 後端。',
 		'whateat.approach.title': '做法',
 		'whateat.approach.1': '<strong>理解需求：</strong>由語言模型把日常說法轉成結構化的查詢條件。',
 		'whateat.approach.2': '<strong>找出真實餐廳：</strong>先查自己的 SQL Server 資料庫，候選不足時才呼叫 Google Places API，並把新結果存回資料庫。',
