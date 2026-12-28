@@ -1,0 +1,155 @@
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+	<title>KM_CSS | Bo An Chen 陳柏安</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="A customer satisfaction survey and service management system built during an internship at KENMEC." />
+	<meta name="author" content="Bo An Chen" />
+
+	<!-- Open Graph / Social Media -->
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="KM_CSS | Bo An Chen 陳柏安" />
+	<meta property="og:description" content="A customer satisfaction survey and service management system built during an internship at KENMEC." />
+	<meta property="og:image" content="https://chenba.me/images/og-km-css.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:url" content="https://chenba.me/projects/km-css/" />
+
+	<!-- Twitter Card -->
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="KM_CSS | Bo An Chen 陳柏安" />
+	<meta name="twitter:description" content="A customer satisfaction survey and service management system built during an internship at KENMEC." />
+	<meta name="twitter:image" content="https://chenba.me/images/og-km-css.jpg" />
+
+	<link rel="canonical" href="https://chenba.me/projects/km-css/" />
+	<link rel="icon" type="image/png" href="/images/favicon.png" />
+	<link rel="stylesheet" href="/assets/css/main.css" />
+</head>
+
+<body class="is-project">
+
+	<!-- Language Toggle Button -->
+	<button id="lang-toggle" onclick="event.stopPropagation(); toggleLanguage()">中文</button>
+
+	<!-- Wrapper -->
+	<div id="wrapper">
+
+		<nav class="site-nav">
+			<a href="/" data-i18n="project.home">Home</a>
+			<a href="/#work" data-i18n="nav.work">Work</a>
+		</nav>
+
+		<!-- Main -->
+		<div id="main">
+			<article id="kmcss" class="active">
+				<h1 class="major" data-i18n="kmcss.title">KM_CSS</h1>
+
+				<span class="image main"><img src="/images/kmcss-dashboard.png" alt="KM_CSS System" /></span>
+
+				<h2 data-i18n="kmcss.subtitle">Customer Satisfaction Survey &amp; Service Management System</h2>
+
+				<h3 data-i18n="kmcss.problem.title">The Problem</h3>
+				<p data-i18n="kmcss.problem.desc">After-sales service produces satisfaction surveys, service requests and engineering progress records. KM_CSS, built during my internship at KENMEC, brings them into one system so staff can follow up and review results in the same place.</p>
+
+				<h3 data-i18n="kmcss.role.title">My Role</h3>
+				<p data-i18n="kmcss.role.desc">Full-stack developer (internship project). I built the Flask back end, the SQLite database and the Vue.js 3 admin interface.</p>
+
+				<h3 data-i18n="kmcss.approach.title">Approach</h3>
+				<ul>
+					<li data-i18n="kmcss.approach.1"><strong>Collect:</strong> Customers fill in surveys through their own links, and report problems through an online form that accepts photos.</li>
+					<li data-i18n="kmcss.approach.2"><strong>Triage:</strong> A language model grades each service request as emergency, medium or normal, and writes a one-line summary.</li>
+					<li data-i18n="kmcss.approach.3"><strong>Track:</strong> Engineering cases, quotations and status sit alongside customer and staff records, with data synchronized from the ERP system.</li>
+					<li data-i18n="kmcss.approach.4"><strong>Review:</strong> Dashboards show satisfaction by customer, service type and period, and link scores to the assigned technicians.</li>
+				</ul>
+
+				<h3 data-i18n="kmcss.challenges.title">Challenges</h3>
+				<ul>
+					<li data-i18n="kmcss.challenges.1"><strong>Letting customers respond without an account:</strong> Each survey link carries its own token, which can expire or be switched off, so customers can answer directly while access stays under control.</li>
+					<li data-i18n="kmcss.challenges.2"><strong>Showing each person only what they need:</strong> The system separates administrators, department members and guests into three permission levels, and validates input on the server.</li>
+				</ul>
+
+				<h3 data-i18n="kmcss.results.title">Results</h3>
+				<ul>
+					<li data-i18n="kmcss.results.1">Built an admin system with seven main sections, from dashboard and engineering progress to survey responses and satisfaction analysis.</li>
+					<li data-i18n="kmcss.results.2">AI triage works on sample requests: in the screenshot below, a broken conveyor belt that stopped production is marked as an emergency, and a routine inspection as normal.</li>
+				</ul>
+
+				<h3 data-i18n="kmcss.tech.title">Tech Stack</h3>
+				<p data-i18n="kmcss.tech.desc">Flask (Python), SQLite, Vue.js 3, Element Plus, Chart.js, Groq AI (LLM)</p>
+
+				<h3 data-i18n="kmcss.screenshots">Screenshots</h3>
+				<p data-i18n="kmcss.screenshots.note">All data shown in these screenshots is simulated.</p>
+				<div class="gallery-grid">
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-dashboard.png" alt="Admin Dashboard" />
+						<p data-i18n="kmcss.gallery.dashboard">Admin Dashboard</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-engineering.png" alt="Engineering Progress" />
+						<p data-i18n="kmcss.gallery.engineering">Engineering Progress</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-customer-stats.png" alt="Customer Statistics" />
+						<p data-i18n="kmcss.gallery.customers">Customer Statistics</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-survey.png" alt="Survey Responses" />
+						<p data-i18n="kmcss.gallery.survey">Survey Responses</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-service-stats.png" alt="Service Statistics" />
+						<p data-i18n="kmcss.gallery.service">Service Statistics</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-ai-analysis.png" alt="AI Service Report Analysis" />
+						<p data-i18n="kmcss.gallery.ai">AI Service Report Analysis</p>
+					</div>
+					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
+						<img loading="lazy" src="/images/kmcss-login.png" alt="Admin Login" />
+						<p data-i18n="kmcss.gallery.login">Admin Login</p>
+					</div>
+				</div>
+
+				<ul class="actions">
+					<li><a href="/#work" class="button" data-i18n="kmcss.back">← Back to Work</a></li>
+				</ul>
+
+				<h3 data-i18n="project.others">Other Projects</h3>
+				<ul class="actions">
+					<li><a href="/projects/tx-observer/" class="button">TX-Observer</a></li>
+					<li><a href="/projects/whateat/" class="button">WhatEat</a></li>
+				</ul>
+			</article>
+		</div>
+
+		<!-- Footer -->
+		<footer id="footer">
+			<p class="copyright" data-i18n="footer.copy">&copy; 2026 BO AN CHEN. Design: <a
+					href="https://html5up.net">HTML5 UP</a>.</p>
+		</footer>
+
+	</div>
+
+	<!-- Lightbox Modal -->
+	<div class="lightbox-overlay" id="lightbox">
+		<button class="lightbox-close">&times;</button>
+		<img id="lightbox-img" src="" alt="Full size" />
+	</div>
+
+	<!-- BG -->
+	<div id="bg"></div>
+
+	<!-- Back to Top Button -->
+	<button id="back-to-top" title="Back to top">↑</button>
+
+	<!-- Scripts -->
+	<script src="/assets/js/jquery.min.js"></script>
+	<script src="/assets/js/lang.js"></script>
+	<script src="/assets/js/lightbox.js"></script>
+	<script src="/assets/js/back-to-top.js"></script>
+
+</body>
+
+</html>
