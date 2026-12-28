@@ -7,7 +7,14 @@
 
 	var langs = {
 		en: {
-			'header.subtitle': 'Student',
+			'header.tagline': 'I turn tedious work into systems that feel effortless.',
+			'header.fields': 'Full-stack development, automation and AI applications',
+			'home.txobserver.desc': 'Sends Taiwan futures and spot K‑line charts to Discord and Telegram',
+			'home.txobserver.kind': 'Solo project',
+			'home.whateat.desc': 'Recommends restaurants with AI and explains why',
+			'home.whateat.kind': 'Capstone project',
+			'home.kmcss.desc': 'Customer satisfaction surveys and service management',
+			'home.kmcss.kind': 'KENMEC internship',
 			'nav.intro': 'Intro',
 			'nav.work': 'Work',
 			'nav.experience': 'Experience',
@@ -165,7 +172,14 @@
 			'lang.toggle': '中文'
 		},
 		zh: {
-			'header.subtitle': '學生',
+			'header.tagline': '把麻煩的事，做成順手的系統。',
+			'header.fields': '全端開發、自動化與 AI 應用',
+			'home.txobserver.desc': '把台灣期貨與現貨 K 線圖，自動推播到 Discord 與 Telegram',
+			'home.txobserver.kind': '個人專案',
+			'home.whateat.desc': '用 AI 推薦餐廳，並說明推薦的理由',
+			'home.whateat.kind': '畢業專題',
+			'home.kmcss.desc': '企業客服滿意度調查與服務管理系統',
+			'home.kmcss.kind': '廣運實習專案',
 			'nav.intro': '介紹',
 			'nav.work': '作品',
 			'nav.experience': '經歷',
