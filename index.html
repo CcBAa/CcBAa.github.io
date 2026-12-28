@@ -688,50 +688,33 @@
 
 				<h3 data-i18n="whateat.subtitle">AI-Powered Restaurant Recommendation</h3>
 
-				<p data-i18n="whateat.desc1">WhatEat is a university capstone project that solves the "what to eat"
-					decision paralysis problem. Unlike traditional food apps that rely on keyword searches, WhatEat uses
-					AI to proactively recommend restaurants based on your implicit needs.</p>
+				<h4 data-i18n="whateat.problem.title">The Problem</h4>
+				<p data-i18n="whateat.problem.desc">Deciding what to eat is tiring, and keyword search does not help much. People think in terms like "somewhere quiet where I can sit for a while", while most apps expect a cuisine or a star rating.</p>
 
-				<h4 data-i18n="whateat.features.title">Key Features</h4>
+				<h4 data-i18n="whateat.role.title">My Role</h4>
+				<p data-i18n="whateat.role.desc">One of two members of a university capstone team, working on the Flutter app that users interact with.</p>
+
+				<h4 data-i18n="whateat.approach.title">Approach</h4>
 				<ul>
-					<li data-i18n="whateat.features.1"><strong>Contextual Understanding:</strong> Uses LLM to understand
-						implicit needs (mood, weather, dining purpose)</li>
-					<li data-i18n="whateat.features.2"><strong>Explainable AI:</strong> Tells users WHY a restaurant is
-						recommended, building trust</li>
-					<li data-i18n="whateat.features.3"><strong>Smart Search:</strong> AI-powered conversational search
-						interface</li>
-					<li data-i18n="whateat.features.4"><strong>Personalization:</strong> Dietary preferences and
-						restrictions support</li>
+					<li data-i18n="whateat.approach.1"><strong>Understand the request:</strong> A language model turns an everyday sentence into structured search conditions.</li>
+					<li data-i18n="whateat.approach.2"><strong>Find real restaurants:</strong> Search our own SQL Server database first, and call the Google Places API only when there are too few candidates. New results are saved back to the database.</li>
+					<li data-i18n="whateat.approach.3"><strong>Rank for the person:</strong> Order candidates by user preferences, ratings and distance.</li>
+					<li data-i18n="whateat.approach.4"><strong>Explain the choice:</strong> Show a short reason with each recommendation, so users can judge it for themselves.</li>
 				</ul>
-
-				<!-- System Architecture -->
-				<h4 data-i18n="whateat.architecture.title">System Architecture</h4>
-				<p data-i18n="whateat.architecture.desc">A hybrid RAG (Retrieval-Augmented Generation) architecture
-					combining SQL Server and Vector Database.</p>
-				<ul>
-					<li data-i18n="whateat.architecture.1"><strong>Intent Analysis:</strong> LLM parses natural language
-						into structural JSON constraints.</li>
-					<li data-i18n="whateat.architecture.2"><strong>Retrieval:</strong> Fetches candidates via SQL (User
-						Data) and Google Places API.</li>
-					<li data-i18n="whateat.architecture.3"><strong>Personalization:</strong> Re-ranks results based on
-						historical preferences and weighted features.</li>
-					<li data-i18n="whateat.architecture.4"><strong>Generation:</strong> LLM synthesizes the final answer
-						with reasoning based on retrieved data.</li>
-				</ul>
-
-				<!-- Poster Image -->
 				<span class="image main"><img loading="lazy" src="images/whateat-poster.jpg"
 						alt="WhatEat System Architecture Poster" /></span>
 
-				<!-- Technical Highlights -->
-				<h4 data-i18n="whateat.highlights.title">Technical Highlights</h4>
+				<h4 data-i18n="whateat.challenges.title">Challenges</h4>
 				<ul>
-					<li data-i18n="whateat.highlights.1"><strong>Anti-Hallucination:</strong> Strictly constrained RAG
-						allows the AI to only recommend real, existing restaurants.</li>
-					<li data-i18n="whateat.highlights.2"><strong>Hybrid Analysis:</strong> Merges Unstructured Data
-						(Reviews) with Structured Statistics for precise personalization.</li>
-					<li data-i18n="whateat.highlights.3"><strong>Dynamic Context:</strong> Adapts to GPS location, time
-						of day (Lunch/Dinner), and current weather.</li>
+					<li data-i18n="whateat.challenges.1"><strong>Keeping the AI from inventing restaurants:</strong> A language model can name places that do not exist. We limited it to understanding requests and writing reasons, while the restaurants themselves come only from the database and Google Places.</li>
+					<li data-i18n="whateat.challenges.2"><strong>Balancing natural conversation with reliable results:</strong> Free-form input is easy to use but hard to query. Converting it into fixed conditions first keeps the conversation natural and the search predictable.</li>
+				</ul>
+
+				<h4 data-i18n="whateat.results.title">Results</h4>
+				<ul>
+					<li data-i18n="whateat.results.1">Won third place in the capstone project competition.</li>
+					<li data-i18n="whateat.results.2">Completed a working app that covers conversational search, map selection, recommendations with reasons, ratings and personal preferences, as shown in the screenshots below.</li>
+					<li data-i18n="whateat.results.3">Presented as a capstone project of the Department of Information Management at NTUST, with the project poster shown above.</li>
 				</ul>
 
 				<h4 data-i18n="whateat.screenshots">Screenshots</h4>
@@ -768,7 +751,7 @@
 
 				<h4 data-i18n="whateat.team.title">Team</h4>
 				<p>
-					<strong>BO-AN CHEN (陳柏安)</strong> - Full Stack Development<br />
+					<strong>BO-AN CHEN (陳柏安)</strong><br />
 					<strong>Yi-Hao Dong (董亦浩)</strong> - <a href="https://github.com/kivxxx" target="_blank">@kivxxx</a>
 				</p>
 
@@ -785,51 +768,37 @@
 
 				<h3 data-i18n="kmcss.subtitle">Customer Satisfaction Survey &amp; Service Management System</h3>
 
-				<p data-i18n="kmcss.desc1">KM_CSS is an enterprise-grade customer satisfaction survey and service
-					management system developed during my internship at KENMEC. The system enables end-to-end management
-					of customer satisfaction surveys, service tracking, engineering progress monitoring, and data-driven
-					analytics — all through a modern dark-themed admin dashboard.</p>
+				<h4 data-i18n="kmcss.problem.title">The Problem</h4>
+				<p data-i18n="kmcss.problem.desc">After-sales service produces satisfaction surveys, service requests and engineering progress records. KM_CSS, built during my internship at KENMEC, brings them into one system so staff can follow up and review results in the same place.</p>
 
-				<h4 data-i18n="kmcss.features.title">Key Features</h4>
+				<h4 data-i18n="kmcss.role.title">My Role</h4>
+				<p data-i18n="kmcss.role.desc">Full-stack developer (internship project). I built the Flask back end, the SQLite database and the Vue.js 3 admin interface.</p>
+
+				<h4 data-i18n="kmcss.approach.title">Approach</h4>
 				<ul>
-					<li data-i18n="kmcss.features.1"><strong>Analytics Dashboard:</strong> Real-time overview with KPI
-						cards, Chart.js visualizations (bar charts, doughnut charts), and latest feedback display</li>
-					<li data-i18n="kmcss.features.2"><strong>Survey Management:</strong> Token-based survey link
-						generation, customizable survey questions, and customer satisfaction data collection</li>
-					<li data-i18n="kmcss.features.3"><strong>Engineering Progress:</strong> Track maintenance and
-						renovation projects with ERP data synchronization, quotation tracking, and status management
-					</li>
-					<li data-i18n="kmcss.features.4"><strong>Customer &amp; Employee Management:</strong> Full CRUD
-						operations for customer and employee records, employee-customer mapping, and shift scheduling
-					</li>
-					<li data-i18n="kmcss.features.5"><strong>Satisfaction Analysis:</strong> Per-customer satisfaction
-						trends, score distribution analysis, service type statistics, and time-filtered detailed reports
-					</li>
-					<li data-i18n="kmcss.features.6"><strong>Service Request Portal:</strong> Customer-facing forms for
-						submitting service requests with contact info, problem descriptions, and photo uploads</li>
-					<li data-i18n="kmcss.features.7"><strong>Employee KPI:</strong> Automated KPI calculation based on
-						customer satisfaction scores linked to assigned technicians</li>
-					<li data-i18n="kmcss.features.8"><strong>AI Service Report Analysis:</strong> Integrated LLM-powered analysis that automatically grades service request severity (Emergency / Medium / Normal) and generates concise AI summaries for rapid triage</li>
+					<li data-i18n="kmcss.approach.1"><strong>Collect:</strong> Customers fill in surveys through their own links, and report problems through an online form that accepts photos.</li>
+					<li data-i18n="kmcss.approach.2"><strong>Triage:</strong> A language model grades each service request as emergency, medium or normal, and writes a one-line summary.</li>
+					<li data-i18n="kmcss.approach.3"><strong>Track:</strong> Engineering cases, quotations and status sit alongside customer and staff records, with data synchronized from the ERP system.</li>
+					<li data-i18n="kmcss.approach.4"><strong>Review:</strong> Dashboards show satisfaction by customer, service type and period, and link scores to the assigned technicians.</li>
 				</ul>
 
-				<h4 data-i18n="kmcss.security.title">Security Implementation</h4>
+				<h4 data-i18n="kmcss.challenges.title">Challenges</h4>
 				<ul>
-					<li data-i18n="kmcss.security.1"><strong>Multi-level RBAC:</strong> Session-based authentication
-						with 3-tier permission levels — Admin (Level 2), Department Member (Level 1), and Guest (Level
-						0)</li>
-					<li data-i18n="kmcss.security.2"><strong>Token-based Access:</strong> Unique cryptographic tokens
-						for each customer survey link with expiration and activation controls</li>
-					<li data-i18n="kmcss.security.3"><strong>Input Validation:</strong> Server-side strict validation on
-						all API endpoints to prevent SQL Injection and XSS attacks</li>
+					<li data-i18n="kmcss.challenges.1"><strong>Letting customers respond without an account:</strong> Each survey link carries its own token, which can expire or be switched off, so customers can answer directly while access stays under control.</li>
+					<li data-i18n="kmcss.challenges.2"><strong>Showing each person only what they need:</strong> The system separates administrators, department members and guests into three permission levels, and validates input on the server.</li>
+				</ul>
+
+				<h4 data-i18n="kmcss.results.title">Results</h4>
+				<ul>
+					<li data-i18n="kmcss.results.1">Built an admin system with seven main sections, from dashboard and engineering progress to survey responses and satisfaction analysis.</li>
+					<li data-i18n="kmcss.results.2">AI triage works on sample requests: in the screenshot below, a broken conveyor belt that stopped production is marked as an emergency, and a routine inspection as normal.</li>
 				</ul>
 
 				<h4 data-i18n="kmcss.tech.title">Tech Stack</h4>
 				<p data-i18n="kmcss.tech.desc">Flask (Python), SQLite, Vue.js 3, Element Plus, Chart.js, Groq AI (LLM)</p>
 
-				<h4 data-i18n="kmcss.role.title">My Role</h4>
-				<p data-i18n="kmcss.role.desc">Full Stack Developer (Internship Project)</p>
-
 				<h4 data-i18n="kmcss.screenshots">Screenshots</h4>
+				<p data-i18n="kmcss.screenshots.note">All data shown in these screenshots is simulated.</p>
 				<div class="gallery-grid">
 					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
 						<img loading="lazy" src="images/kmcss-dashboard.png" alt="Admin Dashboard" />
@@ -844,8 +813,8 @@
 						<p data-i18n="kmcss.gallery.customers">Customer Statistics</p>
 					</div>
 					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
-						<img loading="lazy" src="images/kmcss-satisfaction.png" alt="Satisfaction Analysis" />
-						<p data-i18n="kmcss.gallery.satisfaction">Satisfaction Analysis</p>
+						<img loading="lazy" src="images/kmcss-survey.png" alt="Survey Responses" />
+						<p data-i18n="kmcss.gallery.survey">Survey Responses</p>
 					</div>
 					<div class="gallery-item" onclick="openLightbox(this.querySelector('img').src)">
 						<img loading="lazy" src="images/kmcss-service-stats.png" alt="Service Statistics" />
@@ -874,32 +843,36 @@
 
 				<h3 data-i18n="txobserver.subtitle">Automated Taiwan Futures & Spot K-line Chart Push Notification System</h3>
 
-				<p data-i18n="txobserver.desc1">TX-Observer is a fully automated technical analysis push notification bot deployed on a headless Linux server. The system follows strict trading session schedules to automatically fetch market data via Shioaji API, generate professional-grade K-line charts with moving averages, and push them to Discord and Telegram — all without any GUI or manual intervention.</p>
+				<h4 data-i18n="txobserver.problem.title">The Problem</h4>
+				<p data-i18n="txobserver.problem.desc">Watching Taiwan index futures means covering a day session and a night session that runs until 5 a.m., while also following two spot indices. TX-Observer takes over the chart-checking: it draws the K-line charts on schedule and sends them to Discord and Telegram.</p>
 
-				<h4 data-i18n="txobserver.features.title">Key Features</h4>
+				<h4 data-i18n="txobserver.role.title">My Role</h4>
+				<p data-i18n="txobserver.role.desc">Solo developer. I built the whole pipeline: data fetching, K-bar resampling, chart rendering, dual-platform push, and deployment on a Linux server.</p>
+
+				<h4 data-i18n="txobserver.approach.title">Approach</h4>
 				<ul>
-					<li data-i18n="txobserver.features.1"><strong>Dual-Period Combined Charts:</strong> Futures: 60K + 5K dual-panel chart; Spot: Daily K + 60K dual-panel chart, with MA5/10/20/60/240, high/low annotations, and Doji candlestick highlighting</li>
-					<li data-i18n="txobserver.features.2"><strong>Smart Scheduling:</strong> Dual-layer protection — XTAI market calendar (handles holidays, Chinese New Year, typhoon closures, Saturday make-up sessions) + trading session time-gate filter</li>
-					<li data-i18n="txobserver.features.3"><strong>Settlement Day Alerts:</strong> Automatically detects the third Wednesday of each month (futures settlement day) and prepends a settlement day notice to push messages</li>
-					<li data-i18n="txobserver.features.4"><strong>Data Freshness Diagnostics:</strong> Three-layer guard (session / holiday / Snapshot comparison) with automatic token-expiry re-login and stale data detection</li>
-					<li data-i18n="txobserver.features.5"><strong>Dual-Platform Push:</strong> Discord Webhook + Telegram Bot with independent error isolation — one platform's failure never blocks the other</li>
-					<li data-i18n="txobserver.features.6"><strong>Error Isolation:</strong> Single-symbol failures are logged without affecting other symbols; the scheduler keeps running without crashes</li>
+					<li data-i18n="txobserver.approach.1"><strong>Data:</strong> Pull 1-minute bars from the Shioaji API, then resample them locally into 5-minute, 60-minute and daily bars.</li>
+					<li data-i18n="txobserver.approach.2"><strong>Charts:</strong> Put two timeframes in one image (60-minute and 5-minute for futures, daily and 60-minute for spot), with five moving averages and high/low labels.</li>
+					<li data-i18n="txobserver.approach.3"><strong>Schedule:</strong> Check the exchange calendar first and the trading session second, so nothing is sent on market holidays. Futures messages carry a notice on monthly settlement day.</li>
+					<li data-i18n="txobserver.approach.4"><strong>Push:</strong> Upload images straight to Discord and Telegram, with no external image host.</li>
 				</ul>
 
-				<h4 data-i18n="txobserver.architecture.title">System Architecture</h4>
-				<p data-i18n="txobserver.architecture.desc">Fully automated data pipeline running on a headless Linux VPS:</p>
+				<h4 data-i18n="txobserver.challenges.title">Challenges</h4>
 				<ul>
-					<li data-i18n="txobserver.architecture.1"><strong>Data Layer:</strong> Shioaji API → 1-min OHLCV bars → session-aware resample to 5K / 60K / Daily</li>
-					<li data-i18n="txobserver.architecture.2"><strong>Rendering Layer:</strong> matplotlib GridSpec single-figure combined chart with mplfinance external-axes mode, dark theme, CJK font support</li>
-					<li data-i18n="txobserver.architecture.3"><strong>Push Layer:</strong> Direct binary upload to Discord Webhook (multipart) + Telegram Bot API (sendPhoto), no external image host needed</li>
-					<li data-i18n="txobserver.architecture.4"><strong>Scheduling Layer:</strong> APScheduler cron triggers with market calendar integration, closing summary retry×3, and misfire grace handling</li>
+					<li data-i18n="txobserver.challenges.1"><strong>Running out of memory on a small server:</strong> The service is capped at 1.5 GB, yet one futures chart starts from about 61,000 one-minute bars. I changed the order of work so the raw data is released before rendering begins.</li>
+					<li data-i18n="txobserver.challenges.2"><strong>Bars crossing sessions:</strong> Plain resampling can merge the end of the day session with the start of the night session. The program splits the data wherever the gap exceeds 70 minutes, then resamples each block separately.</li>
+					<li data-i18n="txobserver.challenges.3"><strong>Stale data that looks normal:</strong> When futures bars lag by more than 10 minutes during a session, the program compares them with a live snapshot to tell a slow data server from an expired login, and logs in again when needed.</li>
+				</ul>
+
+				<h4 data-i18n="txobserver.results.title">Results</h4>
+				<ul>
+					<li data-i18n="txobserver.results.1">Schedules up to 33 charts per full trading day across three instruments: 21 for index futures and 12 for the two spot indices.</li>
+					<li data-i18n="txobserver.results.2">Delivers to both platforms: the screenshots below show the same 5 a.m. closing summary arriving on Discord and Telegram on April 11, 2026.</li>
+					<li data-i18n="txobserver.results.3">The source code is public on GitHub.</li>
 				</ul>
 
 				<h4 data-i18n="txobserver.tech.title">Tech Stack</h4>
 				<p data-i18n="txobserver.tech.desc">Python, Shioaji API, pandas, matplotlib / mplfinance, APScheduler, Discord Webhook, Telegram Bot API, Linux systemd</p>
-
-				<h4 data-i18n="txobserver.role.title">My Role</h4>
-				<p data-i18n="txobserver.role.desc">Solo Developer — Full pipeline from data fetching, resample logic, dark-themed chart rendering, to dual-platform push and systemd deployment</p>
 
 				<h4 data-i18n="txobserver.screenshots">Screenshots</h4>
 				<div class="gallery-grid">
