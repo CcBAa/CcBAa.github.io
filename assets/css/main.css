@@ -1140,9 +1140,12 @@ input, select, textarea {
 			-ms-transition-delay: 0.75s;
 			transition-delay: 0.75s;
 			background-image: linear-gradient(to top, rgba(19, 21, 25, 0.5), rgba(19, 21, 25, 0.5)), url("../../images/overlay.png");
-			background-size: auto, 256px 256px;
-			background-position: center, center;
-			background-repeat: no-repeat, repeat;
+			background-size: auto,
+ 256px 256px;
+			background-position: center,
+ center;
+			background-repeat: no-repeat,
+ repeat;
 			z-index: 2;
 		}
 
@@ -1497,6 +1500,241 @@ input, select, textarea {
 				}
 
 		}
+
+/* Home */
+
+	:root {
+		--accent: #f2c9a1;
+		--accent-ink: #1b1f22;
+		--line: 2.25rem;
+	}
+
+	#header > * {
+		margin-top: var(--line);
+	}
+
+		#header > *:before {
+			top: calc(-1 * var(--line) - 1px);
+			height: calc(var(--line) + 1px);
+		}
+
+	#header .logo {
+		width: 4.5rem;
+		height: 4.5rem;
+		line-height: 4.5rem;
+	}
+
+		#header .logo .icon:before {
+			font-size: 1.65rem;
+		}
+
+	#header .content .inner {
+		padding: 1.75rem 2rem;
+	}
+
+		#header .content h1 {
+			margin-bottom: 1rem;
+		}
+
+		#header .content p {
+			margin-bottom: 0;
+			text-transform: none;
+			letter-spacing: 0.1rem;
+		}
+
+		#header .content .tagline {
+			font-size: 1.1rem;
+			line-height: 1.7;
+			color: var(--accent);
+			text-wrap: balance;
+		}
+
+	#header nav ul li a.primary {
+		background-color: var(--accent);
+		color: var(--accent-ink) !important;
+		font-weight: 600;
+	}
+
+		#header nav ul li a.primary:hover {
+			background-color: #ffffff;
+		}
+
+	#header a:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	#header .featured {
+		width: 58rem;
+		max-width: 100%;
+	}
+
+		#header .featured ul {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			border: solid 1px #ffffff;
+			border-radius: 4px;
+			overflow: hidden;
+			background: rgba(27, 31, 34, 0.55);
+		}
+
+		#header .featured li {
+			padding: 0;
+			border-left: solid 1px #ffffff;
+		}
+
+			#header .featured li:first-child {
+				border-left: 0;
+			}
+
+		#header .featured a {
+			display: block;
+			height: 100%;
+			padding-bottom: 1.1rem;
+			border-bottom: 0;
+			transition: background-color 0.2s ease-in-out;
+		}
+
+			#header .featured a:hover {
+				background-color: rgba(255, 255, 255, 0.075);
+			}
+
+		#header .featured .shot {
+			display: block;
+			height: 8.5rem;
+			margin-bottom: 1rem;
+			overflow: hidden;
+			border-bottom: solid 1px rgba(255, 255, 255, 0.35);
+		}
+
+			#header .featured .shot img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: top;
+				filter: brightness(0.75) saturate(0.7);
+				transition: filter 0.3s ease-in-out;
+			}
+
+			#header .featured a[href="/projects/whateat/"] .shot img {
+				object-position: 50% 31%;
+				filter: brightness(0.62) saturate(0.7);
+			}
+
+			#header .featured li a:hover .shot img,
+			#header .featured li a:focus-visible .shot img {
+				filter: none;
+			}
+
+		#header .featured strong,
+		#header .featured .desc,
+		#header .featured .kind {
+			display: block;
+			padding: 0 1.25rem;
+		}
+
+		#header .featured strong {
+			letter-spacing: 0.15rem;
+			font-size: 1rem;
+		}
+
+		#header .featured .desc {
+			margin: 0.15rem 0 0.35rem;
+			font-size: 0.85rem;
+			line-height: 1.55;
+			text-wrap: balance;
+		}
+
+		#header .featured .kind {
+			font-size: 0.8rem;
+			color: var(--accent);
+		}
+
+	/* Large screens use a bigger root size, so tighten up to keep the work in view. */
+	@media screen and (min-width: 1681px) {
+
+		:root {
+			--line: 1.75rem;
+		}
+
+		#wrapper {
+			padding: 2.5rem 2rem;
+		}
+
+		#header .content .inner {
+			padding: 1.25rem 2rem;
+		}
+
+		#header .featured .shot {
+			height: 7rem;
+		}
+
+	}
+
+	@media screen and (max-width: 736px) {
+
+		:root {
+			--line: 1.75rem;
+		}
+
+		#header .content .inner {
+			padding: 1.5rem 0.5rem;
+		}
+
+		#header nav,
+		#header .featured {
+			width: 100%;
+		}
+
+		#header nav ul {
+			flex-direction: row;
+			min-width: 0;
+		}
+
+			#header nav ul li {
+				flex: 1 1 auto;
+				border-top: 0;
+				border-left: solid 1px #ffffff;
+			}
+
+				#header nav ul li a {
+					min-width: 0;
+					width: 100%;
+					height: 3rem;
+					line-height: 3rem;
+					padding: 0 0.4rem;
+					letter-spacing: 0.02rem;
+					text-transform: none;
+					font-size: 0.85rem;
+				}
+
+		#header .featured ul {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+			#header .featured li {
+				border-left: 0;
+				border-top: solid 1px #ffffff;
+			}
+
+				#header .featured li:first-child {
+					border-top: 0;
+				}
+
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		#header .featured a,
+		#header .featured .shot img {
+			transition: none;
+		}
+
+	}
 
 /* Main */
 

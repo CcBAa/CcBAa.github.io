@@ -10,7 +10,14 @@
 (function () {
 
 	var zh = {
-		'header.subtitle': '學生',
+		'header.tagline': '把麻煩的事，做成順手的系統。',
+		'header.fields': '臺科大資訊安全碩士生，專注全端開發、自動化與 AI 應用',
+		'home.txobserver.desc': '把台灣期貨與現貨 K 線圖，自動推播到 Discord 與 Telegram',
+		'home.txobserver.kind': '個人專案',
+		'home.whateat.desc': '用 AI 推薦餐廳，並說明推薦的理由',
+		'home.whateat.kind': '畢業專題',
+		'home.kmcss.desc': '企業客服滿意度調查與服務管理系統',
+		'home.kmcss.kind': '廣運實習專案',
 		'nav.intro': '介紹',
 		'nav.work': '作品',
 		'nav.experience': '經歷',

@@ -23,7 +23,7 @@
 			window.addEventListener('hashchange', redirect);
 		})();
 	</script>
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 
 	<!-- SEO Meta Tags -->
 	<meta name="description"
@@ -93,7 +93,8 @@
 			<div class="content">
 				<div class="inner">
 					<h1>BO AN CHEN<br />陳柏安</h1>
-					<p data-i18n="header.subtitle">Student</p>
+					<p class="tagline" data-i18n="header.tagline">I turn tedious work into systems that feel effortless.</p>
+					<p data-i18n="header.fields">Information security master’s student at NTUST, working on full-stack development, automation and AI</p>
 				</div>
 			</div>
 			<nav>
@@ -102,9 +103,37 @@
 					<li><a href="#work" data-i18n="nav.work">Work</a></li>
 					<li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
 					<li><a href="#about" data-i18n="nav.about">About</a></li>
-					<li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+					<li><a href="#contact" class="primary" data-i18n="nav.contact">Contact</a></li>
 				</ul>
 			</nav>
+			<div class="featured">
+				<ul>
+					<li>
+						<a href="/projects/tx-observer/">
+							<span class="shot"><img src="images/txobserver-chart.png" alt="TX-Observer K-line chart" /></span>
+							<strong data-i18n="work.txobserver.title">TX-Observer</strong>
+							<span class="desc" data-i18n="home.txobserver.desc">Sends Taiwan futures and spot K‑line charts to Discord and Telegram</span>
+							<span class="kind" data-i18n="home.txobserver.kind">Solo project</span>
+						</a>
+					</li>
+					<li>
+						<a href="/projects/whateat/">
+							<span class="shot"><img src="images/whateat-ui-restaurant-detail.png" alt="WhatEat restaurant page with the AI reason" /></span>
+							<strong data-i18n="work.whateat.title">WhatEat APP</strong>
+							<span class="desc" data-i18n="home.whateat.desc">Recommends restaurants with AI and explains why</span>
+							<span class="kind" data-i18n="home.whateat.kind">Capstone project</span>
+						</a>
+					</li>
+					<li>
+						<a href="/projects/km-css/">
+							<span class="shot"><img src="images/kmcss-dashboard.png" alt="KM_CSS dashboard" /></span>
+							<strong data-i18n="work.kmcss.title">KM_CSS</strong>
+							<span class="desc" data-i18n="home.kmcss.desc">Customer satisfaction surveys and service management</span>
+							<span class="kind" data-i18n="home.kmcss.kind">KENMEC internship</span>
+						</a>
+					</li>
+				</ul>
+			</div>
 		</header>
 
 		<!-- Main -->
